@@ -292,3 +292,88 @@ Response body example:
     "has_more": false
 }
 ```
+
+## `GET /cities-pollutant-timeline/:greographical_zone?dateUnit='day' | 'week' | 'month' | 'year'`
+
+
+Returns the specified pollutant values for the geographical zone specified.
+
+Response body example:
+
+```json
+[
+        {
+          name: 'Calidad del Aire (D.F.)',
+          city: 'Bogotá',
+          type: 'objetivo',
+          timeline: [{
+            'date_unit': 1989,
+            'value': 0.05
+          }, {
+            'date_unit': 1990,
+            'value': 0.1
+          }, {
+            'date_unit': 1991,
+            'value': 0.11
+          }, {
+            'date_unit': 1992,
+            'value': 0.12
+          }, {
+            'date_unit': 1993,
+            'value': 0.11
+          }, {
+            'date_unit': 1994,
+            'value': 0.13
+          }, {
+            'date_unit': 1995,
+            'value': 0.14
+          }, {
+            'date_unit': 1996,
+            'value': 0.12
+          }, {
+            'date_unit': 1997,
+            'value': 0.14
+          }, {
+            'date_unit': 1998,
+            'value': 0.08
+          }]
+        },
+
+        {
+            name: 'Calidad de Aire (Ideal)',
+            city: 'Bogotá',
+            type: 'objetivo',
+            timeline: [{
+              'date_unit': 1989,
+              'value': 0.1
+            }, {
+              'date_unit': 1990,
+              'value': 0.1
+            }, {
+              'date_unit': 1991,
+              'value': 0.1
+            }, {
+              'date_unit': 1992,
+              'value': 0.1
+            }, {
+              'date_unit': 1993,
+              'value': 0.1
+            }, {
+              'date_unit': 1994,
+              'value': 0.1
+            }, {
+              'date_unit': 1995,
+              'value': 0.1
+            }, {
+              'date_unit': 1996,
+              'value': 0.1
+            }, {
+              'date_unit': 1997,
+              'value': 0.1
+            }, {
+              'date_unit': 1998,
+              'value': 0.1
+            }]
+          }
+      ]
+```
