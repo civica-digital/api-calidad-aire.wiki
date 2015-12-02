@@ -38,6 +38,7 @@ Returns the specified country.
 
 Response body example:
 
+/countries/?name=M%C3%A9xico
 ```json
 {
     "data": [
@@ -61,6 +62,7 @@ Returns all the cities.
 
 Response body example:
 
+/cities/
 ```json
 {
     "data": [
@@ -89,12 +91,13 @@ Response body example:
 }
 ```
 
-## `GET /countries/:city_name`
+## `GET /cities/:city_name`
 
 Returns the specified city.
 
 Response body example:
 
+/cities/?name=Monterrey
 ```json
 {
     "data": [
@@ -121,6 +124,7 @@ Returns all the stations.
 
 Response body example:
 
+/stations/
 ```json
 {
     "data": [
@@ -151,12 +155,13 @@ Response body example:
 }
 ```
 
-## `GET /countries/:station_name`
+## `GET /stations/:station_name`
 
 Returns the specified station.
 
 Response body example:
 
+/stations/?name=Cerro de la Campana
 ```json
 {
     "data": [
@@ -181,7 +186,7 @@ Response body example:
 Returns all the methods.
 
 Response body example:
-
+/methods/
 ```json
 {
     "data": [
@@ -204,12 +209,14 @@ Response body example:
 }
 ```
 
-## `GET /countries/:method_id`
+## `GET /methods/:method_id`
+
 
 Returns the specified method.
 
 Response body example:
 
+/methods/?method_id=met1
 ```json
 {
     "data": [
@@ -229,5 +236,59 @@ Response body example:
 }
 ```
 
+## `GET /pollutants`
+
+Returns all the pollutant values.
+
+Response body example:
+/pollutants/
+```json
+{
+    "data": [
+        {
+            "id": "564ea9543372c318b2aee2de",
+            "pollutant_average": null,
+            "pollutant_id": "CO2",
+            "pollutant_unit": "ug",
+            "pollutant_update_time": "10/12/2014",
+            "pollutant_value": "36",
+            "station_id": "Tac"
+        },
+        {
+            "id": "564ea9543372c318b2aee2de",
+            "pollutant_average": null,
+            "pollutant_id": "CO2",
+            "pollutant_unit": "ug",
+            "pollutant_update_time": "12/12/2014",
+            "pollutant_value": "41",
+            "station_id": "Tac"
+        }
+    ],
+    "has_more": false
+}
+```
+
+## `GET /pollutants/:pollutant_id`
 
 
+Returns the specified pollutant values.
+
+Response body example:
+
+/pollutants/?pollutant_id=CO2
+```json
+{
+    "data": [
+        {
+            "id": "564ea9543372c318b2aee2de",
+            "pollutant_average": null,
+            "pollutant_id": "CO2",
+            "pollutant_unit": "ug",
+            "pollutant_update_time": "10/12/2014",
+            "pollutant_value": "36",
+            "station_id": "Tac"
+        }
+    ],
+    "has_more": false
+}
+```
