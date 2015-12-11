@@ -1,5 +1,7 @@
 Welcome to the api-calidad-aire wiki!
 
+curl -i -F name=test -F file=@data.zip http://104.197.214.72:8000/
+
 ## `GET /countries`
 
 Returns all the countries.
