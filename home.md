@@ -295,87 +295,70 @@ Response body example:
 }
 ```
 
-## `GET /cities-pollutant-timeline/:greographical_zone?dateUnit='day' | 'week' | 'month' | 'year'`
+## `GET /cities-pollutant-timeline/:greographical_zone?dateUnit='day' | 'week' | 'month' | 'year'&now?= '0' | '1'`
 
 
-Returns the specified pollutant values for the geographical zone specified.
+Returns the specified pollutant values for the geographical zone specified and dateUnited specified. If the now flag is set to 1, returns the last value observed. The geographical zone can be either a Country_id, City_id or a Station_id.
 
 Response body example:
 
+/cities-pollutant-timeline?geographical_zone=MXMEX-ACO&dateUnit=hour
 ```json
-[
-        {
-          name: 'Calidad del Aire (D.F.)',
-          city: 'Bogotá',
-          type: 'objetivo',
-          timeline: [{
-            'date_unit': 1989,
-            'value': 0.05
-          }, {
-            'date_unit': 1990,
-            'value': 0.1
-          }, {
-            'date_unit': 1991,
-            'value': 0.11
-          }, {
-            'date_unit': 1992,
-            'value': 0.12
-          }, {
-            'date_unit': 1993,
-            'value': 0.11
-          }, {
-            'date_unit': 1994,
-            'value': 0.13
-          }, {
-            'date_unit': 1995,
-            'value': 0.14
-          }, {
-            'date_unit': 1996,
-            'value': 0.12
-          }, {
-            'date_unit': 1997,
-            'value': 0.14
-          }, {
-            'date_unit': 1998,
-            'value': 0.08
-          }]
-        },
-
-        {
-            name: 'Calidad de Aire (Ideal)',
-            city: 'Bogotá',
-            type: 'objetivo',
-            timeline: [{
-              'date_unit': 1989,
-              'value': 0.1
-            }, {
-              'date_unit': 1990,
-              'value': 0.1
-            }, {
-              'date_unit': 1991,
-              'value': 0.1
-            }, {
-              'date_unit': 1992,
-              'value': 0.1
-            }, {
-              'date_unit': 1993,
-              'value': 0.1
-            }, {
-              'date_unit': 1994,
-              'value': 0.1
-            }, {
-              'date_unit': 1995,
-              'value': 0.1
-            }, {
-              'date_unit': 1996,
-              'value': 0.1
-            }, {
-              'date_unit': 1997,
-              'value': 0.1
-            }, {
-              'date_unit': 1998,
-              'value': 0.1
-            }]
-          }
-      ]
+{
+   "geographical_zone":"MXMEX-ACO",
+   "pollutants":[
+      {
+         "timeline":[
+            {
+               "value":"65.0",
+               "time":"2015-12-15T02"
+            },
+            {
+               "value":"71.0",
+               "time":"2015-12-15T04"
+            },
+            {
+               "value":"74.0",
+               "time":"2015-12-15T05"
+            }
+         ],
+         "pollutant":"Hum"
+      },
+      {
+         "timeline":[
+            {
+               "value":"52.8211284514",
+               "time":"2015-12-15T02"
+            },
+            {
+               "value":"52.8211284514",
+               "time":"2015-12-15T04"
+            },
+            {
+               "value":"54.0216086435",
+               "time":"2015-12-15T05"
+            }
+         ],
+         "pollutant":"PM10"
+      },
+      {
+         "timeline":[
+            {
+               "value":"16.8",
+               "time":"2015-12-15T02"
+            },
+            {
+               "value":"15.7",
+               "time":"2015-12-15T04"
+            },
+            {
+               "value":"15.1",
+               "time":"2015-12-15T05"
+            }
+         ],
+         "pollutant":"Temp"
+      }
+   ],
+   "dateUnit":"hour"
+}
 ```
