@@ -303,6 +303,9 @@ Returns the specified pollutant values for the geographical zone specified and d
 Response body example:
 
 /cities-pollutant-timeline?geographical_zone=MXMEX-ACO&dateUnit=hour
+
+possible date units: hour, day, month, year
+
 ```json
 {
    "geographical_zone":"MXMEX-ACO",
