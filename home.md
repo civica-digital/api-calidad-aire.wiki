@@ -1,6 +1,6 @@
 Welcome to the api-calidad-aire wiki!
 
-curl -i -F name=test -F file=@data.zip http://104.197.214.72:8000/
+curl -i -F name=test -F file=@data.zip http://respiraciudad.org:8000/
 
 ## `GET /countries`
 
